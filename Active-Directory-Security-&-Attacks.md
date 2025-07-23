@@ -1,0 +1,287 @@
+# Active Directory Security & Attacks
+
+- ##What is Active Directory (AD)?
+  -Microsoft Directory Service
+  -Manages Network Resources | Objects (Users, Printers, Applications)
+  -Manages User Identities, Authentication, Access Permissions
+  -Facilitates Single Sign-On (SSO)
+  -Crucial for Windows-based Networks
+
+- ##Purpose and Importance
+  -Central Role in Windows Networks
+  -Manages Resources, Identities, Permissions
+  -Enforces Security Policies
+  -Facilitates Single Sign-On (SSO)
+  -Why Security is Crucial
+   -Centralized Control Point
+   -Credential Theft Target
+   -Privilege Escalation Paths
+   -Persistence Establishment
+- ##Common Security Risks
+  -Unauthorized Access
+  -Credential Theft
+  -Inadequate Password Policies
+  -Lack of Multi-Factor Authentication (MFA)
+  -Misconfigurations
+  -Legacy Systems Vulnerabilities
+  -Insider Threats
+- ##Key Components
+  -Objects (Users, Computers, OUs)
+  -Attributes
+  -Schema
+  -Domain
+  -Forest
+  -Tree
+  -Container
+  -Leaf
+  -Trusts
+  -Sites, Subnets & Replication
+  -Organizational Units (OUs)
+  -DNS
+  -Domain Controllers (DCs)
+  -Group Policy Objects (GPOs)
+- ##Authentication Mechanisms
+  -NTLM
+  -Kerberos
+  -Microsoft Passport (Windows 10+)
+- ##Security Best Practices (Defensive Measures)
+  -Secure Domain Administrator Accounts
+  -Limit Highly Privileged Access (Least Privilege, RBAC)
+  -Use Secure Admin Workstation (SAW)
+  -Disable Local Administrator Accounts (or use LAPS)
+  -Use Managed Service Accounts (MSAs, gMSAs, dMSAs)
+  -Find and Remove Unused or Dormant Accounts
+  -Vigilant Patch Management and Vulnerability Scanning
+  -Audit NTLM Use, Disable if Possible
+  -Enable SID History Filtering on Trusts
+  -Selective Authentication for Trusts
+  -Centralized Logging (SIEM, UEBA)
+  -Implement MFA
+  -Protect Service Account Credentials
+  -Segment Network (Admin & Critical Systems)
+  -Apply Security Baselines
+  -Keep Systems Up-to-Date
+  -Segregate Admin Tasks
+  -Avoid Shared Accounts
+  -Limit Admin Logon Locations
+  -Regular AD-Specific Backups
+  -Educate and Train Staff | Users
+  -Implement Credential Guard
+  -Limit Group Policy Permissions
+  -Enable Kerberos AES Encryption
+
+- ##Incident Response & Threat Hunting
+  -Active Directory Incidents Categories
+   -Initial Access
+   -Credential Access
+   -Privilege Escalation
+  -Threat Hunting Steps
+   -Understanding the Environment
+   -Developing Hypotheses
+   -Collecting and Analyzing Data (e.g., Security Logs)
+   -Identifying Anomalies
+   -Investigation and Confirmation
+   -Remediation and Strengthening
+  -Detection Techniques
+   -Anomalous Login Patterns
+   -Unusual Service Creation
+   -Memory Scraping (e.g., lsass.exe)
+   -Volume of Authentication Requests
+   -Check for Unusual Kerberos Encryption Types (e.g., RC4)
+   -Microsoft Defender Alerts
+   -Check for Repeated Service Ticket Requests
+- ##Pentesting & Attack Methodologies
+  -Starting Uncredentialed
+   -Responder | Pretender (LLMNR | NBT-NS | DNS Spoofing)
+   -SMB NULL Sessions | LDAP Anonymous Binds
+   -Build User Lists (e.g., LinkedIn)
+   -Exploit Known Vulnerabilities for SYSTEM Shell
+   -Coerce NTLM Authentication (e.g., PetitPotam)
+  -Starting Credentialed
+   -BloodHound for Attack Paths
+   -PowerView for Enumeration
+   -AD Certificate Services (AD CS) Exploitation (Certipy | Certify)
+   -Roasting Attacks (Kerberoasting, ASREPRoasting)
+   -DACL Attacks
+   -Exploit Misconfigured GPOs
+   -Leverage RDP Access
+   -Find Passwords in Description Fields | GPO Preferences
+   -Kerberos Delegation Attacks (e.g., RBCD)
+   -Shadow Credentials Attack
+   -Digging Around Shares (Snaffler, PowerHuntShares)
+  -Common Attack Vectors
+   -Pass-the-Hash (PtH)
+   -Kerberoasting
+   -AS-REP Roasting
+   -LLMNR Poisoning
+   -SMB Relay
+   -Golden | Silver Ticket
+   -PetitPotam (NTLM Relaying)
+   -BadSuccessor (dMSA Vulnerability)
+   -Abuse of Group Policy Objects (GPOs)
+   -Misconfigurations Access Control Lists (ACLs)
+   -Uncontrolled Delegation (Kerberos)
+   -Vulnerabilities in Trust Relationships (SID History)
+   -Compromised Exchange Permissions
+   -Insider Threats
+  -Tools
+   -Linux Toolkit
+   -Windows Box Tools
+  -Reporting and Documentation
+
+- ##Why Active Directory Security is Important
+  -Centralized Control Point
+  -Prime Target for Attackers
+  -Compromised Leads to Network Control
+  -Access to Sensitive Data | Systems
+
+- ##Common AD Security Risks and Vulnerabilities
+  -Unauthorized Access to Accounts | Systems
+  -Credential Theft
+  -Inadequate or Lax Password Policies
+  -Lack of Multi-Factor Authentication (MFA)
+  -Misconfigurations (Admin Privileges, Aged or Dormant Accounts, SIDs)
+  -Legacy Systems | Outdated AD Versions
+  -Insider Threats
+  -Excessive Privileged Access
+  -Poor ACL Configurations
+  -Uncontrolled Delegation
+  -Vulnerable Account Settings
+  -Local Administrator Account Management (Shared Passwords)
+
+- ##Common AD Attack Methods and Techniques
+  -Credential Compromise | Theft
+   -Pass-the-Hash (PtH)
+   -Pass-the-Ticket (PtT)
+   -Default Credentials
+   -Hard-Coded Credentials
+  -Kerberos Attacks
+   -Roasting Attacks
+    -AS-REQ Roasting (AS-REPRoasting)
+    -Kerberoasting
+   -Delegation Attacks
+    -Uncontrolled Delegation
+    -Constrained Delegation
+    -Resource-based Constrained Delegation (RBCD)
+   -Ticket Abuse
+    -Golden Ticket
+    -Silver Ticket
+    -Pass-the-Ticket (PtT)
+   -dMSA Vulnerability (BadSuccessor)
+    -Targets Windows Server 2025 dMSA Feature
+    -Privilege Escalation Flaw
+    -Simulates dMSA Migration Process
+  -Privilege Escalation
+  -Lateral Movement
+  -DCShadow Attack (Rogue Domain Controller)
+  -NTDS.dit Extraction
+  -LLMNR Poisoning
+  -SMB Relay
+  -Password Spraying
+  -Group Policy Tampering
+
+- ##AD DNS-Related Attacks
+  -DNS Hijacking | Poisoning | Redirection
+  -DNS Spoofing | Cache Poisoning
+  -DNS Tunneling
+  -DNS Flood Attacks (DDoS)
+   -DNS Query Flood
+   -DNS Reflective Attack
+   -DNS Water Torture | NXDOMAIN Attacks
+   -Amplification | Reflection Attacks
+  -DNS Rebinding
+  -DNS Typosquatting
+  -DNS Reconnaissance
+  -Suspicious Communications over DNS (Defender for Identity Alert)
+
+- ##AD Security Best Practices & Recommended Mitigations
+  -Strongly Secure Domain Administrator Accounts
+  -Limit Highly Privileged Access (PoLP, RBAC)
+  -Use Secure Admin Workstation (SAW)
+  -Disable Local Administrator Accounts (LAPS)
+  -Use Managed Service Accounts (MSAs | gMSAs | dMSAs
+  -Find and Remove Unused Accounts
+  -Vigilant Patch Management & Vulnerability Scanning
+  -Implement MFA for Privileged Accounts
+  -Regularly Audit AD & Monitor Changes
+  -Implement Administrator Tiering
+  -Isolate Critical Systems
+  -Enforce Strong Password Policies (Long, Complex, Unique)
+  -Restrict Legacy Protocols (NTLM, RC4)
+  -Enable Credential Guard
+  -Secure AD Backups (3-2-1 Rule, Offline)
+  -Educate Staff and Users
+  -Reduce Information Exposure
+  -Harden Privileged Groups | Users
+  -Harden GPOs
+  -Enable SID Filtering for Trusts
+  -Use NTLMv2 Response Only | Refuse LM & NTLM
+  -Block Internet Access for DCs and Servers
+  -Disable NetBIOS over TCP/IP and LLMNR
+  -Monitor Scheduled Tasks on Sensitive Systems
+  -Use SMB v2/v3+
+  -Regularly Rotate krbtgt Password
+  -Deploy Endpoint Allowlisting (AppLocker)
+  -Deploy Application Sandboxing (EMET)
+  -Implement SIEM | Centralized Logging (PowerShell | CMD Logging)
+
+- ##DNS Security Mitigations
+  -Use DNS Security Extensions (DNSSEC)
+  -Restrict Zone Transfers (TSIG Authentication, IP ACL)
+  -Monitor DNS Traffic for Suspicious Activity
+  -Minimize Public DNS Information
+  -Use Legitimate Cloud-based Hosting
+  -Implement Availability Monitoring
+  -Registrar Locking
+  -Invest in IDS/IPS Tools
+  -Complete Automatic Static & Dynamic Analysis
+  -Fuzz Testing Techniques
+  -Implement Data Execution Prevention (DEP)
+  -Secure Coding Practices
+  -Compiler Warnings
+  -Stack Canaries
+  -Curb Processing Limit of Inbound ICMP Messages
+  -Perimeter Firewall Fine-Tuning
+  -Use Oldest Half-Open TCP/IP Connection Once Backlog is Full
+  -SYN Cookies
+  -Deep-Packet Inspection (DPI)
+  -Traffic-Scrubbing Filters
+  -Expect DDoS Attack Waves
+  -Curb System Response Rates of ICMP Packets
+  -Regular Traffic Profiling
+  -IP Reputation
+  -JavaScript Parsing
+  -Verify IP Sources
+  -Disable monlist
+  -Implement Access Control
+  -Cyber awareness Practices (Phishing, Suspicious Links)
+  -Use a Web Application Firewall (WAF)
+  -Shut Down Unused DNS Resolvers
+  -Place Legitimate DNS Resolvers Behind a Firewall
+  -Separate Authoritative Name Server (NS) from DNS Resolver
+  -Apply Patches for Known Vulnerabilities
+  -Implement Client Lock on DNS Registrar
+  -Use Encrypted VPN Connection
+  -Router Password Hygiene Policy
+  -Use Rate Limiting for DNS Queries
+  -Utilize Redundant DNS Servers
+  -Utilize Third-Party Software for Public DNS Servers
+  -Implement RPKI Infrastructure
+  -Keep Edge Routing Equipment Firmware Up-to-Date
+
+- ##Monitoring & Detection Tools
+  -Microsoft Defender for Identity (formerly ATA)
+  -Microsoft Defender XDR
+  -Event Viewer (Windows Logs -> Security)
+  -PowerShell (Get-WinEvent, Get-ADUser)
+  -SIEM Systems
+  -Endpoint Detection and Response (EDR) Solutions
+  -BloodHound & SharpHound
+  -PingCastle
+  -Ldapdomaindump
+  -Mimikatz (for detecting LSASS hooking)
+  -Semperis Purple Knight
+  -Semperis Forest Druid
+  -Lepide Change Reporter
+  -Catchpoint (Internet Performance Monitoring)
+  -ThreatNG (External Attack Surface Management)
